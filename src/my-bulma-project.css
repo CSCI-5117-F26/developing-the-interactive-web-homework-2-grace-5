@@ -2899,7 +2899,7 @@ th:not([align]) {
 }
 
 :root {
-  --bulma-body-background-color: #fffde8;
+  --bulma-body-background-color: #fff0f5;
   --bulma-body-size: 1em;
   --bulma-body-min-width: 300px;
   --bulma-body-rendering: optimizeLegibility;
@@ -8309,9 +8309,9 @@ label.panel-block:hover {
   --bulma-tabs-link-active-color: var(--bulma-link-text);
   --bulma-tabs-link-padding: 0.5em 1em;
   --bulma-tabs-boxed-link-radius: var(--bulma-radius);
-  --bulma-tabs-boxed-link-hover-background-color: var(--bulma-background);
+  --bulma-tabs-boxed-link-hover-background-color: #fff0f5;
   --bulma-tabs-boxed-link-hover-border-bottom-color: var(--bulma-border);
-  --bulma-tabs-boxed-link-active-background-color: #fffde8;
+  --bulma-tabs-boxed-link-active-background-color: #fff0f5;
   --bulma-tabs-boxed-link-active-border-color: var(--bulma-border);
   --bulma-tabs-boxed-link-active-border-bottom-color: transparent;
   --bulma-tabs-toggle-link-border-color: var(--bulma-border);

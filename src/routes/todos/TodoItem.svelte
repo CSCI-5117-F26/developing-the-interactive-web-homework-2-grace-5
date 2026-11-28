@@ -1,19 +1,19 @@
-<script >
+<script lang="ts">
     import { enhance } from '$app/forms';
     import { fly } from 'svelte/transition';
 
 	let { todo, checkTodo, action} = $props();
 
-    async function toggleDone(e) {
-        const done = e.currentTarget.checked;
+    async function toggleDone(e : any) {
+        let done = e.currentTarget.checked;
 
-        await fetch(`/todos/${todo.id}`, {
+        await fetch(`/todos/${todo._id['$oid']}`, {
             method: 'PUT',
             body: JSON.stringify({ done }),
             headers: { 'Content-Type': 'application/json' }
         });
 
-        checkTodo(todo.id);
+        checkTodo(todo._id['$oid']);
     }
 
 </script>
@@ -27,10 +27,10 @@
             checked={todo.done}
             onchange={toggleDone}
         />
-        <a class="truncate" href="/todos/{todo.id}">{todo.description}</a>
+        <a class="truncate" href="/todos/{todo._id['$oid']}">{todo.description}</a>
     </p>
         <form method="POST" {action} use:enhance>
-            <input type="hidden" name="id" value={todo.id} />
+            <input type="hidden" name="id" value={todo._id['$oid']} />
             <button type="submit" class="card-header-icon" aria-label="delete">
                 <span >x</span>
             </button>

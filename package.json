@@ -9,7 +9,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "npm run build-bulma && vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -31,7 +31,11 @@
 		"vite": "^8.3.0"
 	},
 	"dependencies": {
+		"@better-auth/mongo-adapter": "^1.7.28",
+		"@vercel/functions": "^3.12.0",
+		"better-auth": "^1.7.28",
 		"bulma": "^1.0.4",
+		"mongodb": "^7.9.1",
 		"sass": "^1.108.2",
 		"svelte-kit": "^1.2.0"
 	}

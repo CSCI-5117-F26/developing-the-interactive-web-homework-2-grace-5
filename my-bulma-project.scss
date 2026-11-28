@@ -1,6 +1,6 @@
 // Set your brand colors
 $magenta: #e63462;
-$yellow: #fffde8;
+$pink: #fff0f5;
 $bright-blue: #5787ff;
 $blue: #53546d;
 $blue-light: #92909a;
@@ -13,8 +13,9 @@ $blue-lighter: #9e9aa9;
   $grey-light: $blue-light,
   $primary: $magenta,
   $link: $bright-blue,
-  $body-background-color: $yellow,
-  $tabs-boxed-link-active-background-color: $yellow,
+  $body-background-color: $pink,
+  $tabs-boxed-link-active-background-color: $pink,
+  $tabs-boxed-link-hover-background-color: $pink,
   $control-border-width: 2px,
   $input-shadow: none,
 
