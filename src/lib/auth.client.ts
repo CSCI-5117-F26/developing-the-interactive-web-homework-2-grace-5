@@ -1,4 +1,6 @@
 import { createAuthClient } from "better-auth/svelte"; // make sure to import from better-auth/svelte
+import { BETTER_AUTH_URL } from '$app/env/public';
+
 export const authClient = createAuthClient({
-  // you can pass client configuration here
+  baseURL: BETTER_AUTH_URL
 });

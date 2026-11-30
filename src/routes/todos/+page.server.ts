@@ -17,7 +17,7 @@ export const actions = {
 				desc = desc.substring(0,200);
 			}
 			const todo = {
-					description: data.get('description'),
+					description: desc,
 					done: false
 			}
 			await db.collection('todos').insertOne(todo);
