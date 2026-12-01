@@ -2,8 +2,8 @@ import type { PageServerLoad } from './$types';
 import {db, EJSON} from '#lib/mongo.server.ts';
 import { error } from '@sveltejs/kit';
 
-export const load: PageServerLoad = async ({ }) => {
-	const todos = await db.collection("todos").find({done: true}) // get all done todos
+export const load: PageServerLoad = async ({ locals }) => {
+	const todos = await db.collection("todos").find({done: true, user_id:locals.user.id}) // get all done todos
     
     return {todos:EJSON.serialize(await todos.toArray())}
 };

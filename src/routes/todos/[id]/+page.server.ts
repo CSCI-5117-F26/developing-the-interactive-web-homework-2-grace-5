@@ -2,11 +2,11 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import {db, EJSON} from '#lib/mongo.server.ts'
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, locals }) => {
     try {
         const { id } = params
         const bson_id = EJSON.deserialize({$oid:id})
-        const todo = await db.collection("todos").findOne({_id:bson_id})
+        const todo = await db.collection("todos").findOne({_id:bson_id, user_id:locals.user.id})
         if (todo) {
             return {todo:EJSON.serialize(todo)}
         } else {

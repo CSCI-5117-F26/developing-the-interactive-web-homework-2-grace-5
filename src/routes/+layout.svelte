@@ -7,7 +7,7 @@
 	import { goto } from "$app/navigation";
     import { resolve } from '$app/paths';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -19,6 +19,7 @@
     <div class="navbar-end">
       <div class="navbar-item">
         <div class="buttons">
+		<span>{data.user_email}</span>
           <button class="button is-primary is-light"             
 		  	onclick={async () => {
               await authClient.signOut();
