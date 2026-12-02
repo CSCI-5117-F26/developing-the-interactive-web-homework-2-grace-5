@@ -4,8 +4,8 @@ import { error } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const todos = await db.collection("todos").find({done: true, user_id:locals.user.id}) // get all done todos
-    
-    return {todos:EJSON.serialize(await todos.toArray())}
+    const categories = await db.collection("categories").find({user_id:locals.user.id})
+    return {todos:EJSON.serialize(await todos.toArray()), categories:EJSON.serialize(await categories.toArray())}
 };
 
 

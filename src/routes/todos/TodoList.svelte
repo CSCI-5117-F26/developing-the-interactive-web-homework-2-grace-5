@@ -1,10 +1,13 @@
 <script lang="ts">
 	// Referenced some of the SvelteKit tutorial for the todo list (and also the way it looks)
 	import TodoItem from './TodoItem.svelte';
+	import AddCategory from './AddCategory.svelte';
+	import DeleteCategory from './DeleteCategory.svelte';
 	import { enhance } from '$app/forms';
 
 	let { data, done = false } = $props();
 	let todos = $derived(data.todos.toReversed());
+	let categories = $derived(data.categories);
 
 	function checkTodo(id: string) {
 		todos = todos.filter((todo) => todo._id['$oid'] !== id);
@@ -42,11 +45,31 @@
 					</div>
 				</div>
 			</form>
-		{/if}
 		<br>
+		{/if}
+		<div class="columns">
+			<div class="column">
+				<div class="tags">
+					<p>Filter By Categories:</p>
+					{#each categories as category (category._id['$oid'])}
+						<a href="/todos/{category._id['$oid']}" class="tag is-white has-text-link">{category.name}</a>
+					{/each}
+				</div>
+			</div>
+			{#if !done}
+			<div class="column is-narrow">
+				<div class="tags">
+					<AddCategory />
+					<DeleteCategory {categories} />
+				</div>
+			</div>
+			{/if}
+		</div>
+
 		{#each todos as todo (todo._id['$oid'])}
 			<TodoItem {todo} {checkTodo} action="?/delete" />
 		{/each}
+
 	</div>
 </section>
 <style>
