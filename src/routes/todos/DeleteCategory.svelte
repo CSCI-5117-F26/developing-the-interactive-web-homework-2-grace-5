@@ -27,7 +27,7 @@
 		</header>
 		<form
 			method="POST"
-			action="?/delete_categories"
+			action="/todos?/delete_categories"
 			use:enhance={() => async ({ result, update }) => {
 				await update();
 				if (result.type === 'success') open = false;

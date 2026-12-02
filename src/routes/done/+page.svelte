@@ -1,5 +1,5 @@
 <script>
-	import TodoList from '../TodoList.svelte';
+	import TodoList from '../todos/TodoList.svelte';
 	let { data } = $props();
 </script>
 

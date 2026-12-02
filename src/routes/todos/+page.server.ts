@@ -21,7 +21,17 @@ export const actions = {
 					done: false,
 					user_id: locals.user.id
 			}
-			await db.collection('todos').insertOne(todo);
+			const { insertedId } = await db.collection('todos').insertOne(todo);
+			const categoryId = data.get('categoryId');
+			if (categoryId) {
+				await db.collection('categories').updateOne(
+					{
+						_id: EJSON.deserialize({ $oid: categoryId }),
+						user_id: locals.user.id
+					},
+					{ $addToSet: { matching_todos: insertedId } }
+				);
+			}
 		}
 		catch{
 			error(500, "Couldn't add todo");
@@ -48,6 +58,7 @@ export const actions = {
 			}
 			const category = {
 					name: name,
+					matching_todos: [],
 					user_id: locals.user.id
 			}
 			await db.collection('categories').insertOne(category);

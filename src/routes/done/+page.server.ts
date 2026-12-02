@@ -10,12 +10,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 
 export const actions = {
-    delete: async ({ request }) => {
+    delete: async ({ request, locals }) => {
         try{
             const data = await request.formData();
             const id = data.get('id');
             const bson_id = EJSON.deserialize({ $oid: id });
-            await db.collection('todos').deleteOne({ _id: bson_id });
+            await db.collection('todos').deleteOne({ _id: bson_id, user_id: locals.user.id });
         }
         catch{
             error(500, "Couldn't delete todo");

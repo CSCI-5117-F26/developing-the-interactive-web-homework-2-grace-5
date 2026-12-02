@@ -7,7 +7,7 @@
     async function toggleDone(e : any) {
         let done = e.currentTarget.checked;
 
-        await fetch(`/todos/${todo._id['$oid']}`, {
+        await fetch(`/todo/${todo._id['$oid']}`, {
             method: 'PUT',
             body: JSON.stringify({ done }),
             headers: { 'Content-Type': 'application/json' }
@@ -27,7 +27,7 @@
             checked={todo.done}
             onchange={toggleDone}
         />
-        <a class="truncate" href="/todos/{todo._id['$oid']}">{todo.description}</a>
+        <a class="truncate" href="/todo/{todo._id['$oid']}">{todo.description}</a>
     </p>
         <form method="POST" {action} use:enhance>
             <input type="hidden" name="id" value={todo._id['$oid']} />

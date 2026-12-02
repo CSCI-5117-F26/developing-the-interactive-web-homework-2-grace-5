@@ -26,7 +26,7 @@
 		<section class="modal-card-body">
 			<form
 				method="POST"
-				action="?/create_category"
+				action="/todos?/create_category"
 				use:enhance={() => async ({ result, update }) => {
 					await update();
 					if (result.type === 'success') open = false;
